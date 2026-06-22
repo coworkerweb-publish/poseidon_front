@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=0"
+        />
+        <link href="/images/favicon.ico" rel="icon" />
+        <meta name="description" content="POSEIDON Members — Mentors" />
+        <title>Members · Mentors | POSEIDON</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" type="text/css" href="/XEIcon/xeicon.min.css" />
+        <link rel="stylesheet" type="text/css" href="/css/common.css" />
+        <link rel="stylesheet" type="text/css" href="/css/style.css" />
+        <link rel="stylesheet" type="text/css" href="/src/output.css" />
+    </head>
+    <body>
+        <div class="min-h-screen bg-white text-black antialiased">
+        <div id="header"></div>
+
+        <div
+            class="poseidon-page-shell flex min-h-screen flex-col xl:flex-row xl:items-stretch"
+        >
+            <div class="hidden">
+                <a href="/pages/members.html" class="whitespace-nowrap hover:text-[#006aff]">Meet Our Faculty</a>
+                <span class="text-black/20" aria-hidden="true">|</span>
+                <a href="/pages/postdoc.html" class="whitespace-nowrap hover:text-[#006aff]">Apply for Postdoc Position</a>
+            </div>
+            <!-- 좌측 세로 레일  -->
+            <aside class="poseidon-members-rail" aria-label="빠른 링크">
+                <div class="poseidon-members-rail__body">
+                    <div class="poseidon-members-rail__stack">
+                        <a href="/pages/members.html" class="poseidon-members-rail__slot">
+                            <span class="poseidon-members-rail__rotated">
+                                <span class="poseidon-members-rail__icon" aria-hidden="true">
+                                    <img src="/images/rail-arrow.png" alt="" width="24" height="24" />
+                                </span>
+                                <span class="poseidon-members-rail__label">Meet Our Faculty</span>
+                            </span>
+                        </a>
+                        <div class="poseidon-members-rail__rule" aria-hidden="true"></div>
+                        <a href="/pages/postdoc.html" class="poseidon-members-rail__slot">
+                            <span class="poseidon-members-rail__rotated">
+                                <span class="poseidon-members-rail__icon" aria-hidden="true">
+                                    <img src="/images/rail-arrow.png" alt="" width="24" height="24" />
+                                </span>
+                                <span class="poseidon-members-rail__label">Apply for Postdoc Position</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 사이드 내비  -->
+            <aside class="poseidon-members-sidenav" aria-label="Members 섹션">
+                <section class="poseidon-members-sidenav__section">
+                    <header class="poseidon-members-sidenav__head">
+                        <h2 class="poseidon-members-sidenav__title">
+                            <a href="/pages/members.html" class="text-inherit no-underline">Mentors</a>
+                        </h2>
+                    </header>
+                    <div class="poseidon-members-sidenav__list">
+                        <button
+                            type="button"
+                            class="poseidon-members-filter is-active"
+                            data-mentor-filter="all"
+                        >
+                            <span class="poseidon-members-filter__label">All</span>
+                            <span class="poseidon-members-filter__count">22</span>
+                        </button>
+                        <button type="button" class="poseidon-members-filter" data-mentor-filter="smr">
+                            <span class="poseidon-members-filter__label">SMR Systems</span>
+                            <span class="poseidon-members-filter__count">6</span>
+                        </button>
+                        <button type="button" class="poseidon-members-filter" data-mentor-filter="offshore">
+                            <span class="poseidon-members-filter__label">Offshore Platforms</span>
+                            <span class="poseidon-members-filter__count">5</span>
+                        </button>
+                        <button type="button" class="poseidon-members-filter" data-mentor-filter="subsea">
+                            <span class="poseidon-members-filter__label">Subsea Data Centers</span>
+                            <span class="poseidon-members-filter__count">6</span>
+                        </button>
+                        <button type="button" class="poseidon-members-filter" data-mentor-filter="automation">
+                            <span class="poseidon-members-filter__label">Intelligent Automation</span>
+                            <span class="poseidon-members-filter__count">5</span>
+                        </button>
+                    </div>
+                </section>
+                <section class="poseidon-members-sidenav__section poseidon-members-sidenav__section--not-current">
+                    <header class="poseidon-members-sidenav__head">
+                        <p class="poseidon-members-sidenav__eyebrow">Members</p>
+                        <h2 class="poseidon-members-sidenav__title">
+                            <a href="/pages/postdoc.html" class="text-inherit no-underline">InnoCORE Postdoc</a>
+                        </h2>
+                    </header>
+                    <div class="poseidon-members-sidenav__list">
+                        <a href="/pages/postdoc.html" class="poseidon-members-sidenav__row">
+                            <span class="poseidon-members-filter__label">All</span>
+                            <span class="poseidon-members-filter__count">56</span>
+                        </a>
+                    </div>
+                </section>
+                <section class="poseidon-members-sidenav__section poseidon-members-sidenav__section--not-current">
+                    <header class="poseidon-members-sidenav__head">
+                        <p class="poseidon-members-sidenav__eyebrow">Members</p>
+                        <h2 class="poseidon-members-sidenav__title">
+                            <a href="/pages/alumni.html" class="text-inherit no-underline">Alumni</a>
+                        </h2>
+                    </header>
+                    <div class="poseidon-members-sidenav__list">
+                        <a href="/pages/alumni.html" class="poseidon-members-sidenav__row">
+                            <span class="poseidon-members-filter__label">All</span>
+                            <span class="poseidon-members-filter__count">36</span>
+                        </a>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- 본문 -->
+            <main
+                class="poseidon-members-mentors-main min-w-0 flex-1 px-0 pb-16 pt-8 sm:px-6 xl:px-10 xl:pb-24 xl:pt-12 2xl:px-[120px]"
+            >
+                <div class="mx-auto w-full max-w-[1080px]">
+                    <h1
+                        class="font-rajdhani text-[32px] font-semibold leading-none text-black sm:text-[48px] sm:leading-none md:text-[64px] xl:text-[80px] lg:px-0 px-5"
+                    >
+                        Mentors
+                    </h1>
+
+                    <div
+                        class="mt-8 flex gap-4 overflow-x-auto border-b border-black/10 pb-0 sm:gap-10 xl:gap-6 lg:px-0 px-5"
+                        role="tablist"
+                        aria-label="분야 필터"
+                    >
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected="true"
+                            class="poseidon-members-tab is-active shrink-0 font-rajdhani text-[16px] leading-normal sm:text-[24px] xl:text-[26px]"
+                            data-mentor-filter="all"
+                        >
+                            All
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            class="poseidon-members-tab shrink-0 font-rajdhani text-[16px] leading-normal sm:text-[24px] xl:text-[26px]"
+                            data-mentor-filter="smr"
+                        >
+                            SMR Systems
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            class="poseidon-members-tab shrink-0 font-rajdhani text-[16px] leading-normal sm:text-[24px] xl:text-[26px]"
+                            data-mentor-filter="offshore"
+                        >
+                            Offshore Platforms
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            class="poseidon-members-tab shrink-0 font-rajdhani text-[16px] leading-normal sm:text-[24px] xl:text-[26px]"
+                            data-mentor-filter="subsea"
+                        >
+                            Subsea Data Centers
+                        </button>
+                        <button
+                            type="button"
+                            role="tab"
+                            aria-selected="false"
+                            class="poseidon-members-tab shrink-0 font-rajdhani text-[16px] leading-normal sm:text-[24px] xl:text-[26px]"
+                            data-mentor-filter="automation"
+                        >
+                            Intelligent Automation
+                        </button>
+                    </div>
+
+                    <div
+                        class="mt-10 grid grid-cols-1 max-lg:mx-auto max-lg:max-w-[350px] max-lg:gap-6 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-12"
+                        id="mentor-grid"
+                    >
+                        <p id="mentor-empty" class="hidden py-16 text-center text-[16px] text-black/45 lg:col-span-2 font-pretendard">
+                            이 분야에 등록된 멘토가 없습니다.
+                        </p>
+                        <!-- 카드 1 -->
+                        <article class="mentor-card" data-categories="all offshore">
+                            <div class="mentor-card__inner">
+                                <div class="mentor-card__top">
+                                    <div class="mentor-card__photo">
+                                        <img
+                                            src="/images/portrait-daegyoum.png"
+                                            alt=""
+                                            class="size-full object-cover object-top"
+                                        />
+                                    </div>
+                                    <div class="mentor-card__intro">
+                                        <div class="mentor-card__intro-head">
+                                            <div class="mentor-card__names">
+                                                <div>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Daegyoum</p>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Kim</p>
+                                                </div>
+                                                <p class="text-[18px] text-black sm:text-[20px] font-pretendard">김대겸</p>
+                                            </div>
+                                            <img
+                                                class="mentor-card__logo-inline"
+                                                src="/images/logo-kaist.png"
+                                                alt="KAIST"
+                                                width="79"
+                                                height="24"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mentor-card__below">
+                                    <div class="mentor-card__section">
+                                        <p class="text-[18px] font-semibold text-[#006aff] sm:text-[20px] font-rajdhani">Director of the Research Center</p>
+                                        <ul class="mt-5 min-h-[5.5rem] space-y-1 text-[16px] font-medium leading-snug text-black sm:min-h-[6.5rem] sm:text-[18px] lg:pb-0 pb-4">
+                                            <li class="font-rajdhani">Fluid-structure interaction</li>
+                                            <li class="font-rajdhani">Biological flow</li>
+                                            <li class="font-rajdhani">Energy harvesting</li>
+                                            <li class="font-rajdhani">Unsteady aerodynamics and hydrodynamics</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mentor-card__footer">
+                                        <div class="mentor-card__email-row">
+                                            <img src="/images/icon_mail.png" alt="" class="size-4 shrink-0" width="16" height="16" />
+                                            <div class="mentor-card__email-group">
+                                                <a class="text-[16px] font-medium sm:text-[18px] font-rajdhani" href="mailto:daegyoum@kaist.ac.kr">daegyoum@kaist.ac.kr</a>
+                                                <button type="button" aria-label="이메일 복사">
+                                                    <img src="/images/icon_copy.png" alt="" class="size-3" width="12" height="12" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <a href="#" class="inline-flex items-center gap-2.5 self-start rounded-[13px] bg-[#f5f5f5] px-2 py-1.5 text-[16px] font-medium sm:self-auto sm:text-[18px] font-rajdhani" >
+                                            <img src="/images/icon_website.png" alt="" class="size-4" width="16" height="16" />
+                                            Website
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 카드 2 -->
+                        <article class="mentor-card" data-categories="all smr">
+                            <div class="mentor-card__inner">
+                                <div class="mentor-card__top">
+                                    <div class="mentor-card__photo">
+                                        <img
+                                            src="/images/portrait-jeongik.png"
+                                            alt=""
+                                            class="size-full object-cover object-top"
+                                        />
+                                    </div>
+                                    <div class="mentor-card__intro">
+                                        <div class="mentor-card__intro-head">
+                                            <div class="mentor-card__names">
+                                                <div>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Jeongik</p>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Lee</p>
+                                                </div>
+                                                <p class="text-[18px] text-black sm:text-[20px] font-pretendard">이정익</p>
+                                            </div>
+                                            <img
+                                                class="mentor-card__logo-inline"
+                                                src="/images/logo-kaist.png"
+                                                alt="KAIST"
+                                                width="79"
+                                                height="24"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mentor-card__below">
+                                    <div class="mentor-card__section">
+                                        <p class="text-[18px] font-semibold text-[#006aff] sm:text-[20px] font-rajdhani">SMR Systems</p>
+                                        <ul class="mt-5 min-h-[5.5rem] space-y-1 text-[16px] font-medium leading-snug text-black sm:min-h-[6.5rem] sm:text-[18px] lg:pb-0 pb-4 ">
+                                            <li class="font-rajdhani">Nuclear Power System Development and Analysis</li>
+                                            <li class="font-rajdhani">Nuclear Thermal Hydraulics</li>
+                                            <li class="font-rajdhani">Nuclear Reactor Safety</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mentor-card__footer">
+                                        <div class="mentor-card__email-row">
+                                            <img src="/images/icon_mail.png" alt="" class="size-4 shrink-0" width="16" height="16" />
+                                            <div class="mentor-card__email-group">
+                                                <a class="text-[16px] font-medium sm:text-[18px] font-rajdhani" href="mailto:jeongiklee@kaist.ac.kr">jeongiklee@kaist.ac.kr</a>
+                                                <button type="button" aria-label="이메일 복사">
+                                                    <img src="/images/icon_copy.png" alt="" class="size-3" width="12" height="12" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <a href="#" class="inline-flex items-center gap-2.5 self-start rounded-[13px] bg-[#f5f5f5] px-2 py-1.5 text-[16px] font-medium sm:self-auto sm:text-[18px] font-rajdhani" >
+                                            <img src="/images/icon_website.png" alt="" class="size-4" width="16" height="16" />
+                                            Website
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 카드 3 -->
+                        <article class="mentor-card" data-categories="all smr">
+                            <div class="mentor-card__inner">
+                                <div class="mentor-card__top">
+                                    <div class="mentor-card__photo">
+                                        <img
+                                            src="/images/portrait-yonghee.png"
+                                            alt=""
+                                            class="size-full object-cover object-top"
+                                        />
+                                    </div>
+                                    <div class="mentor-card__intro">
+                                        <div class="mentor-card__intro-head">
+                                            <div class="mentor-card__names">
+                                                <div>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Yonghee</p>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Kim</p>
+                                                </div>
+                                                <p class="text-[18px] text-black sm:text-[20px] font-pretendard">김용희</p>
+                                            </div>
+                                            <img
+                                                class="mentor-card__logo-inline"
+                                                src="/images/logo-kaist.png"
+                                                alt="KAIST"
+                                                width="79"
+                                                height="24"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mentor-card__below">
+                                    <div class="mentor-card__section">
+                                        <p class="text-[18px] font-semibold text-[#006aff] sm:text-[20px] font-rajdhani">SMR Systems</p>
+                                        <ul class="mt-5 min-h-[5.5rem] space-y-1 text-[16px] font-medium leading-snug text-black sm:min-h-[6.5rem] sm:text-[18px] lg:pb-0 pb-4 ">
+                                            <li class="font-rajdhani">Nuclear Transmutation</li>
+                                            <li class="font-rajdhani">Generation-IV reactor design</li>
+                                            <li class="font-rajdhani">Nuclear reactor physics</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mentor-card__footer">
+                                        <div class="mentor-card__email-row">
+                                            <img src="/images/icon_mail.png" alt="" class="size-4 shrink-0" width="16" height="16" />
+                                            <div class="mentor-card__email-group">
+                                                <a class="text-[16px] font-medium sm:text-[18px] font-rajdhani" href="mailto:jeongyh@kaist.ac.kr">yongheekim@kaist.ac.kr</a>
+                                                <button type="button" aria-label="이메일 복사">
+                                                    <img src="/images/icon_copy.png" alt="" class="size-3" width="12" height="12" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <a href="#" class="inline-flex items-center gap-2.5 self-start rounded-[13px] bg-[#f5f5f5] px-2 py-1.5 text-[16px] font-medium sm:self-auto sm:text-[18px] font-rajdhani" >
+                                            <img src="/images/icon_website.png" alt="" class="size-4" width="16" height="16" />
+                                            Website
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 카드 4 -->
+                        <article class="mentor-card" data-categories="all smr">
+                            <div class="mentor-card__inner">
+                                <div class="mentor-card__top">
+                                    <div class="mentor-card__photo">
+                                        <img
+                                            src="/images/portrait-yonghoon.png"
+                                            alt=""
+                                            class="size-full object-cover object-top"
+                                        />
+                                    </div>
+                                    <div class="mentor-card__intro">
+                                        <div class="mentor-card__intro-head">
+                                            <div class="mentor-card__names">
+                                                <div>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Yonghoon</p>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Jeong</p>
+                                                </div>
+                                                <p class="text-[18px] text-black sm:text-[20px] font-pretendard">정용훈</p>
+                                            </div>
+                                            <img
+                                                class="mentor-card__logo-inline"
+                                                src="/images/logo-kaist.png"
+                                                alt="KAIST"
+                                                width="79"
+                                                height="24"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mentor-card__below">
+                                    <div class="mentor-card__section">
+                                        <p class="text-[18px] font-semibold text-[#006aff] sm:text-[20px] font-rajdhani">SMR Systems</p>
+                                        <ul class="mt-5 min-h-[5.5rem] space-y-1 text-[16px] font-medium leading-snug text-black sm:min-h-[6.5rem] sm:text-[18px] lg:pb-0 pb-4 ">
+                                            <li class="font-rajdhani">Power transport system</li>
+                                            <li class="font-rajdhani">Electric vehicle</li>
+                                            <li class="font-rajdhani">Desalination</li>
+                                            <li class="font-rajdhani">Nuclear system design and safety analysis</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mentor-card__footer">
+                                        <div class="mentor-card__email-row">
+                                            <img src="/images/icon_mail.png" alt="" class="size-4 shrink-0" width="16" height="16" />
+                                            <div class="mentor-card__email-group">
+                                                <a class="text-[16px] font-medium sm:text-[18px] font-rajdhani" href="mailto:jeongyh@kaist.ac.kr">jeongyh@kaist.ac.kr</a>
+                                                <button type="button" aria-label="이메일 복사">
+                                                    <img src="/images/icon_copy.png" alt="" class="size-3" width="12" height="12" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <a href="#" class="inline-flex items-center gap-2.5 self-start rounded-[13px] bg-[#f5f5f5] px-2 py-1.5 text-[16px] font-medium sm:self-auto sm:text-[18px] font-rajdhani" >
+                                            <img src="/images/icon_website.png" alt="" class="size-4" width="16" height="16" />
+                                            Website
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 카드 5 -->
+                        <article class="mentor-card" data-categories="all smr">
+                            <div class="mentor-card__inner">
+                                <div class="mentor-card__top">
+                                    <div class="mentor-card__photo">
+                                        <img
+                                            src="/images/portrait-jihyeon.png"
+                                            alt=""
+                                            class="size-full object-cover object-top"
+                                        />
+                                    </div>
+                                    <div class="mentor-card__intro">
+                                        <div class="mentor-card__intro-head">
+                                            <div class="mentor-card__names">
+                                                <div>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Jihyeon</p>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Seong</p>
+                                                </div>
+                                                <p class="text-[18px] text-black sm:text-[20px] font-pretendard">성지현</p>
+                                            </div>
+                                            <img
+                                                class="mentor-card__logo-inline"
+                                                src="/images/logo-kaist.png"
+                                                alt="KAIST"
+                                                width="79"
+                                                height="24"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mentor-card__below">
+                                    <div class="mentor-card__section">
+                                        <p class="text-[18px] font-semibold text-[#006aff] sm:text-[20px] font-rajdhani">SMR Systems</p>
+                                        <ul class="mt-5 min-h-[5.5rem] space-y-1 text-[16px] font-medium leading-snug text-black sm:min-h-[6.5rem] sm:text-[18px] lg:pb-0 pb-4 ">
+                                            <li class="font-rajdhani">Critical heat flux</li>
+                                            <li class="font-rajdhani">Infrared thermometry</li>
+                                            <li class="font-rajdhani">Heat transfer coefficient</li>
+                                            <li class="font-rajdhani">Subcooled flow boiling</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mentor-card__footer">
+                                        <div class="mentor-card__email-row">
+                                            <img src="/images/icon_mail.png" alt="" class="size-4 shrink-0" width="16" height="16" />
+                                            <div class="mentor-card__email-group">
+                                                <a class="text-[16px] font-medium sm:text-[18px] font-rajdhani" href="mailto:daegyoum@kaist.ac.kr">sjhyunmit@kaist.ac.kr</a>
+                                                <button type="button" aria-label="이메일 복사">
+                                                    <img src="/images/icon_copy.png" alt="" class="size-3" width="12" height="12" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <a href="#" class="inline-flex items-center gap-2.5 self-start rounded-[13px] bg-[#f5f5f5] px-2 py-1.5 text-[16px] font-medium sm:self-auto sm:text-[18px] font-rajdhani" >
+                                            <img src="/images/icon_website.png" alt="" class="size-4" width="16" height="16" />
+                                            Website
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 카드 6 -->
+                        <article class="mentor-card" data-categories="all smr">
+                            <div class="mentor-card__inner">
+                                <div class="mentor-card__top">
+                                    <div class="mentor-card__photo">
+                                        <img
+                                            src="/images/portrait-yuho.png"
+                                            alt=""
+                                            class="size-full object-cover object-top"
+                                        />
+                                    </div>
+                                    <div class="mentor-card__intro">
+                                        <div class="mentor-card__intro-head">
+                                            <div class="mentor-card__names">
+                                                <div>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Yuho</p>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Lee</p>
+                                                </div>
+                                                <p class="text-[18px] text-black sm:text-[20px] font-pretendard">이유호</p>
+                                            </div>
+                                            <img
+                                                class="mentor-card__logo-inline"
+                                                src="/images/logo-kaist.png"
+                                                alt="KAIST"
+                                                width="79"
+                                                height="24"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mentor-card__below">
+                                    <div class="mentor-card__section">
+                                        <p class="text-[18px] font-semibold text-[#006aff] sm:text-[20px] font-rajdhani">SMR Systems</p>
+                                        <ul class="mt-5 min-h-[5.5rem] space-y-1 text-[16px] font-medium leading-snug text-black sm:min-h-[6.5rem] sm:text-[18px] lg:pb-0 pb-4 ">
+                                            <li class="font-rajdhani">Fluid-structure interaction</li>
+                                            <li class="font-rajdhani">Biological flow</li>
+                                            <li class="font-rajdhani">Energy harvesting</li>
+                                            <li class="font-rajdhani">Unsteady aerodynamics and hydrodynamics</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mentor-card__footer">
+                                        <div class="mentor-card__email-row">
+                                            <img src="/images/icon_mail.png" alt="" class="size-4 shrink-0" width="16" height="16" />
+                                            <div class="mentor-card__email-group">
+                                                <a class="text-[16px] font-medium sm:text-[18px] font-rajdhani" href="mailto:sjhyunmit@kaist.ac.kr">daegyoum@kaist.ac.kr</a>
+                                                <button type="button" aria-label="이메일 복사">
+                                                    <img src="/images/icon_copy.png" alt="" class="size-3" width="12" height="12" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <a href="#" class="inline-flex items-center gap-2.5 self-start rounded-[13px] bg-[#f5f5f5] px-2 py-1.5 text-[16px] font-medium sm:self-auto sm:text-[18px] font-rajdhani" >
+                                            <img src="/images/icon_website.png" alt="" class="size-4" width="16" height="16" />
+                                            Website
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 카드 7 (Figma 반복 행) -->
+                        <article class="mentor-card" data-categories="all smr">
+                            <div class="mentor-card__inner">
+                                <div class="mentor-card__top">
+                                    <div class="mentor-card__photo">
+                                        <img
+                                            src="/images/portrait-yonghee.png"
+                                            alt=""
+                                            class="size-full object-cover object-top"
+                                        />
+                                    </div>
+                                    <div class="mentor-card__intro">
+                                        <div class="mentor-card__intro-head">
+                                            <div class="mentor-card__names">
+                                                <div>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Yonghee</p>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Kim</p>
+                                                </div>
+                                                <p class="text-[18px] text-black sm:text-[20px] font-pretendard">김용희</p>
+                                            </div>
+                                            <img
+                                                class="mentor-card__logo-inline"
+                                                src="/images/logo-kaist.png"
+                                                alt="KAIST"
+                                                width="79"
+                                                height="24"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mentor-card__below">
+                                    <div class="mentor-card__section">
+                                        <p class="text-[18px] font-semibold text-[#006aff] sm:text-[20px] font-rajdhani">SMR Systems</p>
+                                        <ul class="mt-5 min-h-[5.5rem] space-y-1 text-[16px] font-medium leading-snug text-black sm:min-h-[6.5rem] sm:text-[18px] lg:pb-0 pb-4 ">
+                                            <li class="font-rajdhani">Nuclear Transmutation</li>
+                                            <li class="font-rajdhani">Generation-IV reactor design</li>
+                                            <li class="font-rajdhani">Nuclear reactor physics</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mentor-card__footer">
+                                        <div class="mentor-card__email-row">
+                                            <img src="/images/icon_mail.png" alt="" class="size-4 shrink-0" width="16" height="16" />
+                                            <div class="mentor-card__email-group">
+                                                <a class="text-[16px] font-medium sm:text-[18px] font-rajdhani" href="mailto:yongheekim@kaist.ac.kr">yongheekim@kaist.ac.kr</a>
+                                                <button type="button" aria-label="이메일 복사">
+                                                    <img src="/images/icon_copy.png" alt="" class="size-3" width="12" height="12" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <a href="#" class="inline-flex items-center gap-2.5 self-start rounded-[13px] bg-[#f5f5f5] px-2 py-1.5 text-[16px] font-medium sm:self-auto sm:text-[18px] font-rajdhani" >
+                                            <img src="/images/icon_website.png" alt="" class="size-4" width="16" height="16" />
+                                            Website
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- 카드 8 -->
+                        <article class="mentor-card" data-categories="all smr">
+                            <div class="mentor-card__inner">
+                                <div class="mentor-card__top">
+                                    <div class="mentor-card__photo">
+                                        <img
+                                            src="/images/portrait-yuho.png"
+                                            alt=""
+                                            class="size-full object-cover object-top"
+                                        />
+                                    </div>
+                                    <div class="mentor-card__intro">
+                                        <div class="mentor-card__intro-head">
+                                            <div class="mentor-card__names">
+                                                <div>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Yuho</p>
+                                                    <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Lee</p>
+                                                </div>
+                                                <p class="text-[18px] text-black sm:text-[20px] font-pretendard">이유호</p>
+                                            </div>
+                                            <img
+                                                class="mentor-card__logo-inline"
+                                                src="/images/logo-kaist.png"
+                                                alt="KAIST"
+                                                width="79"
+                                                height="24"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mentor-card__below">
+                                    <div class="mentor-card__section">
+                                        <p class="text-[18px] font-semibold text-[#006aff] sm:text-[20px] font-rajdhani">SMR Systems</p>
+                                        <ul class="mt-5 min-h-[5.5rem] space-y-1 text-[16px] font-medium leading-snug text-black sm:min-h-[6.5rem] sm:text-[18px] lg:pb-0 pb-4 ">
+                                            <li class="font-rajdhani">Critical heat flux</li>
+                                            <li class="font-rajdhani">Infrared thermometry</li>
+                                            <li class="font-rajdhani">Heat transfer coefficient</li>
+                                            <li class="font-rajdhani">Subcooled flow boiling</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mentor-card__footer">
+                                        <div class="mentor-card__email-row">
+                                            <img src="/images/icon_mail.png" alt="" class="size-4 shrink-0" width="16" height="16" />
+                                            <div class="mentor-card__email-group">
+                                                <a class="text-[16px] font-medium sm:text-[18px] font-rajdhani" href="mailto:sjhyunmit@kaist.ac.kr">sjhyunmit@kaist.ac.kr</a>
+                                                <button type="button" aria-label="이메일 복사">
+                                                    <img src="/images/icon_copy.png" alt="" class="size-3" width="12" height="12" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <a href="#" class="inline-flex items-center gap-2.5 self-start rounded-[13px] bg-[#f5f5f5] px-2 py-1.5 text-[16px] font-medium sm:self-auto sm:text-[18px] font-rajdhani" >
+                                            <img src="/images/icon_website.png" alt="" class="size-4" width="16" height="16" />
+                                            Website
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer id="footer" class="border-t border-black/10 bg-white text-black"></footer>
+        </div>
+
+        <script src="/js/jquery.js"></script>
+        <script src="/js/script.js"></script>
+    </body>
+</html>

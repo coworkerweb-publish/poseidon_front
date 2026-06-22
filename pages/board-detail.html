@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=0"
+        />
+        <link href="/images/favicon.ico" rel="icon" />
+        <meta name="description" content="POSEIDON Board — 게시글 상세" />
+        <title>Board · 게시글 | POSEIDON</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" type="text/css" href="/XEIcon/xeicon.min.css" />
+        <link rel="stylesheet" type="text/css" href="/css/common.css" />
+        <link rel="stylesheet" type="text/css" href="/css/style.css" />
+        <link rel="stylesheet" type="text/css" href="/src/output.css" />
+    </head>
+    <body>
+        <!--
+          공통 게시판 상세 템플릿 (데스크톱 Figma 65:5006 · 모바일 Figma 230:3226).
+          LIST 버튼·이전/다음 링크 href는 게시판(News / Seminar 등)에 맞게 교체하세요.
+        -->
+        <div class="min-h-screen bg-white text-black antialiased">
+            <div id="header"></div>
+
+            <div class="poseidon-page-shell flex min-h-screen flex-col xl:flex-row xl:items-stretch">
+                <div
+                    class="hidden"
+                >
+                    <a href="/pages/members.html" class="whitespace-nowrap hover:text-[#006aff]">Meet Our Faculty</a>
+                    <span class="text-black/20" aria-hidden="true">|</span>
+                    <a href="/pages/postdoc.html" class="whitespace-nowrap hover:text-[#006aff]">Apply for Postdoc Position</a>
+                </div>
+
+                <aside class="poseidon-members-rail" aria-label="빠른 링크">
+                    <div class="poseidon-members-rail__body">
+                        <div class="poseidon-members-rail__stack">
+                            <a href="/pages/members.html" class="poseidon-members-rail__slot">
+                                <span class="poseidon-members-rail__rotated">
+                                    <span class="poseidon-members-rail__icon" aria-hidden="true">
+                                        <img src="/images/rail-arrow.png" alt="" width="24" height="24" />
+                                    </span>
+                                    <span class="poseidon-members-rail__label">Meet Our Faculty</span>
+                                </span>
+                            </a>
+                            <div class="poseidon-members-rail__rule" aria-hidden="true"></div>
+                            <a href="/pages/postdoc.html" class="poseidon-members-rail__slot">
+                                <span class="poseidon-members-rail__rotated">
+                                    <span class="poseidon-members-rail__icon" aria-hidden="true">
+                                        <img src="/images/rail-arrow.png" alt="" width="24" height="24" />
+                                    </span>
+                                    <span class="poseidon-members-rail__label">Apply for Postdoc Position</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+
+                <main class="min-w-0 flex-1 px-5 pb-16 pt-0 sm:px-6 lg:px-8 xl:px-[120px] xl:pb-24 xl:pt-12">
+                    <article class="poseidon-board-detail">
+                        <header class="poseidon-board-detail__head">
+                            <div class="poseidon-board-detail__meta">
+                                <time datetime="2026-04-20">2026.04.20</time>
+                                <span class="poseidon-board-detail__meta-sep" aria-hidden="true"></span>
+                                <span>admin</span>
+                            </div>
+                            <h1 class="poseidon-board-detail__title">
+                                non eget non orci convallis. sapien tincidunt ipsum
+                            </h1>
+                        </header>
+
+                        <hr class="poseidon-board-detail__rule" />
+
+                        <div class="poseidon-board-detail__content">
+                            <figure class="poseidon-board-detail__figure">
+                                <img
+                                    class="poseidon-board-detail__figure-img"
+                                    src="/images/datacenter-main.png"
+                                    alt=""
+                                    width="724"
+                                    height="227"
+                                />
+                                <figcaption class="poseidon-board-detail__caption">
+                                    &lt;왼쪽부터 이강택 교수, 박성현, 박영제, 장승수 박사과정&gt;
+                                </figcaption>
+                            </figure>
+
+                            <p class="poseidon-board-detail__p">
+                                탄소중립과 기후위기 대응을 위한 RE100 실현이 전 세계적 과제로 부상하면서, 재생에너지를 활용해
+                                이산화탄소를 배출하지 않는 그린수소가 궁극의 청정 에너지원으로 주목받고 있다. 그러나
+                                그린수소 기술의 핵심 부품인 티타늄 다공성 수송층(Ti-PTL)은 대량생산의 어려움과 높은
+                                제조비용으로 인해 상용화의 가장 큰 장벽 중 하나로 꼽혀왔다.
+                            </p>
+
+                            <figure class="poseidon-board-detail__figure">
+                                <img
+                                    class="poseidon-board-detail__figure-img"
+                                    src="/images/datacenter-smr.png"
+                                    alt=""
+                                    width="412"
+                                    height="368"
+                                />
+                                <figcaption class="poseidon-board-detail__caption">
+                                    &lt; 테이프 캐스팅·롤 캘린더링 공정을 통해 제작한 3중층 수송층의 물·산소 수송과 촉매 활용도
+                                    향상 모식도&gt;
+                                </figcaption>
+                            </figure>
+
+                            <figure class="poseidon-board-detail__figure">
+                                <img
+                                    class="poseidon-board-detail__figure-img"
+                                    src="/images/trident-offshore-smr.png"
+                                    alt=""
+                                    width="734"
+                                    height="377"
+                                />
+                                <figcaption class="poseidon-board-detail__caption">
+                                    &lt;기존구조 대비 증가된 전극 면적 반응 특성&gt;
+                                </figcaption>
+                            </figure>
+
+                            <div class="poseidon-board-detail__prose">
+                                <p class="poseidon-board-detail__p">
+                                    우리 과 이강택 교수 연구팀은 종잇장처럼 유연하면서도 고성능·저가형의 티타늄 수송층 개발에
+                                    성공했다고 22일 밝혔다. 연구팀은 대량생산에 적합한 테이프 캐스팅 공정을 적용해 기존 공정의
+                                    복잡성과 고비용 문제를 해결했으며, 상대적으로 단순한 조건을 바탕으로 티타늄 다공성 수송층을
+                                    균일하게 제조할 수 있는 기반을 마련했다. 이번에 개발된 수송층은 높은 압력 구동 환경
+                                    조건에서도 구조적 손상 없이 안정적인 고성능을 유지했으며 이를 통해 저비용 대량생산의
+                                    기술적 가능성을 제시했다. 특히 테이프 캐스팅과 롤 캘린더링 공정을 결합해 3중층 구조를
+                                    구현함으로써 전극 반응 면적을 기존 대비 83.8% 증가시키고, 값비싼 이리듐 촉매의 활용도를
+                                    크게 높였다. 또한 구배형 기공 구조는 물과 산소의 수송을 극대화하며 전력 소모를 127mV까지
+                                    낮추는 성과를 냈다. 이강택 교수는 “새롭게 개발된 3중층 수송층은 수소 생산 효율을 크게
+                                    향상시킬 수 있는 혁신적 구조로, 대면적·저비용 제조가 가능한 점에서 상용화 핵심 기술로
+                                    주목된다”고 밝혔다.
+                                </p>
+                                <p class="poseidon-board-detail__p">
+                                    우리 과 박성현 · 박영제 박사과정이 공동 제1저자로, 장승수 박사과정이 공동저자로
+                                    참여했으며, 한국에너지기술연구원 정치영 박사가 공동 교신저자로 참여한 이번 연구 결과는
+                                    국제학술지 Nano-Micro Letters (IF: 36.3) 6월 30일자 온라인판에 게재됐다. 한편 이번 연구는
+                                    현대자동차 산학과제와 과학기술정보통신부 집단연구지원, 개인기초연구, 그리고
+                                    원천기술개발사업의 지원으로 수행되었다.
+                                </p>
+                            </div>
+                        </div>
+
+                        <nav class="poseidon-board-detail__nav" aria-label="이전·다음 글">
+                            <a href="#" class="poseidon-board-detail__nav-item">
+                                <span class="poseidon-board-detail__nav-lead">
+                                    <span class="poseidon-board-detail__nav-label">Previous</span>
+                                </span>
+                                <span class="poseidon-board-detail__nav-sep" aria-hidden="true"></span>
+                                <span class="poseidon-board-detail__nav-title">
+                                    non eget non orci convallis. sapien tincidunt ipsum convallis. sapien tincidunt ipsum
+                                </span>
+                            </a>
+                            <a href="#" class="poseidon-board-detail__nav-item">
+                                <span class="poseidon-board-detail__nav-lead">
+                                    <span class="poseidon-board-detail__nav-label">Next</span>
+                                </span>
+                                <span class="poseidon-board-detail__nav-sep" aria-hidden="true"></span>
+                                <span class="poseidon-board-detail__nav-title">
+                                    non eget non orci convallis. sapien tincidunt ipsum
+                                </span>
+                            </a>
+                        </nav>
+
+                        <div class="poseidon-board-detail__actions">
+                            <a href="/pages/news.html" class="poseidon-board-detail__list-btn">LIST</a>
+                        </div>
+                    </article>
+                </main>
+            </div>
+
+            <footer id="footer" class="border-t border-black/10 bg-white text-black"></footer>
+        </div>
+
+        <script src="/js/jquery.js"></script>
+        <script src="/js/script.js"></script>
+    </body>
+</html>

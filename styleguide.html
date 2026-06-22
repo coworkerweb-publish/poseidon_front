@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link href="/images/favicon.ico" rel="icon" />
+        <title>스타일 가이드 | POSEIDON Front</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" type="text/css" href="/XEIcon/xeicon.min.css" />
+        <link rel="stylesheet" type="text/css" href="/css/common.css" />
+        <link rel="stylesheet" type="text/css" href="/css/style.css" />
+        <link rel="stylesheet" type="text/css" href="/src/output.css" />
+    </head>
+    <body>
+        <div class="min-h-screen bg-white text-black antialiased">
+        <header
+            class="sticky top-0 z-50 border-b border-black/10 bg-white/95 shadow-sm backdrop-blur supports-[backdrop-filter]:bg-white/90"
+        >
+            <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+                <a
+                    href="/index.html"
+                    class="text-[15px] font-semibold text-[#006aff] hover:underline sm:text-base font-rajdhani"
+                    >← POSEIDON 메인</a
+                >
+                <h1 class="order-3 w-full text-center text-lg font-semibold sm:order-none sm:w-auto sm:text-xl font-rajdhani">
+                    Style Guide
+                </h1>
+                <a
+                    href="/STYLEGUIDE.md"
+                    class="text-[13px] font-medium text-black/60 underline decoration-black/30 underline-offset-2 hover:text-[#006aff] sm:text-sm font-pretendard"
+                    >Markdown 원본</a
+                >
+            </div>
+        </header>
+
+        <article class="mx-auto max-w-4xl px-4 py-10 pb-20 sm:px-6 sm:py-14 font-pretendard">
+            <p class="mb-10 rounded-lg border border-[#006aff]/20 bg-[#006aff]/5 px-4 py-3 text-[15px] leading-relaxed text-black/80">
+                이 페이지는 저장소의
+                <strong class="text-black">STYLEGUIDE.md</strong>와 <strong class="text-black">같은 규칙</strong>을 화면용으로 정리한 것입니다. 수정은 MD를
+                기준으로 하고, 구조 변경 시 이 HTML도 함께 맞춥니다. 아래
+                <strong class="text-black">§9 컴포넌트 프리뷰</strong>는 실제 페이지와 동일한 클래스로
+                <strong class="text-black">src/output.css</strong>가 적용된 모습입니다.
+            </p>
+
+            <p class="mb-10 text-base leading-relaxed text-black/85">
+                POSEIDON Front 저장소에서 UI·스타일을 맞출 때의 <strong>공통 규칙</strong>입니다. Figma 시안과의 정합성,
+                유지보수, 빌드 파이프라인을 기준으로 정리했습니다.
+            </p>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold text-black font-rajdhani">
+                    1. 스타일 스택 (요약)
+                </h2>
+                <div class="overflow-x-auto rounded-lg border border-black/10">
+                    <table class="w-full min-w-[520px] border-collapse text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-black/10 bg-black/[0.03]">
+                                <th class="px-4 py-3 font-semibold">구분</th>
+                                <th class="px-4 py-3 font-semibold">용도</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-black/10">
+                            <tr>
+                                <td class="px-4 py-3 font-medium">Tailwind CSS v4</td>
+                                <td class="px-4 py-3 text-black/80">유틸리티 + @theme + @layer + @apply</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-medium">src/input.css</td>
+                                <td class="px-4 py-3 text-black/80">진입점, @source 스캔, 서브 @layer components + 랜딩 보조(하단 일반 규칙)</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-medium">src/output.css</td>
+                                <td class="px-4 py-3 text-black/80">CLI 빌드 산출물 — 페이지에서 반드시 로드</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-medium">css/common.css</td>
+                                <td class="px-4 py-3 text-black/80">폰트 face, 전역 스크롤바 비표시 등</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3 font-medium">css/style.css</td>
+                                <td class="px-4 py-3 text-black/80">기존 공통·팝업 등</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-black/75">
+                    랜딩·서브 공통으로 <strong>src/output.css</strong> 한 번을 로드합니다. 랜딩 전용 보조 스타일은
+                    <strong>src/input.css</strong> 하단에 포함되어 빌드됩니다.
+                </p>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    2. 하지 말 것 / 할 것
+                </h2>
+                <h3 class="mb-2 mt-6 text-lg font-semibold text-black">하지 말 것</h3>
+                <ul class="mb-6 list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/85 sm:text-base">
+                    <li><strong>css/</strong> 아래 페이지별 <code class="rounded bg-black/5 px-1.5 py-0.5 text-[0.9em]">poseidon-*.css</code>를 새로 쪼개 두지 않기</li>
+                    <li>서브페이지 전용 스타일을 <strong>style.css</strong>에 임의로 뭉치기 (역할 중복)</li>
+                </ul>
+                <h3 class="mb-2 text-lg font-semibold">할 것</h3>
+                <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/85 sm:text-base">
+                    <li>서브·공통 POSEIDON UI → <strong>src/input.css</strong>에만 추가 (@layer components + @apply 권장)</li>
+                    <li>한 페이지만의 레이아웃 → 가능하면 <strong>HTML에 Tailwind 유틸</strong> (pages/architecture.html Trident 참고)</li>
+                    <li>랜딩 전용 → src/input.css 하단 일반 규칙 또는 해당 HTML 유틸</li>
+                </ul>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    3. Tailwind 빌드
+                </h2>
+                <pre
+                    class="overflow-x-auto rounded-lg border border-black/10 bg-neutral-100 p-4 text-[13px] leading-normal text-neutral-900 sm:text-sm"
+                ><code>npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch</code></pre>
+                <ul class="mt-4 list-disc space-y-2 pl-5 text-sm text-black/80">
+                    <li>HTML/JS는 @source 경로에 포함되면 스캔됩니다.</li>
+                    <li>PR 전 <strong>output.css</strong> 최신 여부를 확인하는 것을 권장합니다.</li>
+                </ul>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    4. 디자인 토큰 (@theme)
+                </h2>
+                <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/85 sm:text-base">
+                    <li><code class="rounded bg-black/5 px-1.5">--color-poseidon-accent</code> · <code class="rounded bg-black/5 px-1.5">#4d97ff</code> — 배지·강조</li>
+                    <li><code class="rounded bg-black/5 px-1.5">--color-poseidon-accent-bright</code> · <code class="rounded bg-black/5 px-1.5">#9fd4ff</code> — 랜딩 탭 그라데이션 등</li>
+                    <li><code class="rounded bg-black/5 px-1.5">--color-poseidon-surface</code> · <code class="rounded bg-black/5 px-1.5">#212121</code> — 랜딩 다크</li>
+                    <li><code class="rounded bg-black/5 px-1.5">--font-rajdhani</code> → 유틸 <code class="rounded bg-black/5 px-1.5">font-rajdhani</code></li>
+                    <li><code class="rounded bg-black/5 px-1.5">--font-pretendard</code> → 유틸 <code class="rounded bg-black/5 px-1.5">font-pretendard</code></li>
+                    <li>브랜드 블루: <strong>#006aff</strong> — 로고·헤더 강조</li>
+                    <li>테두리: <code class="rounded bg-black/5 px-1">border-black/10</code>, <code class="rounded bg-black/5 px-1">border-black/20</code></li>
+                </ul>
+                <p class="mb-2 mt-6 text-xs font-semibold uppercase tracking-wide text-black/50 font-rajdhani">토큰 색상 (실제 화면)</p>
+                <div class="flex flex-wrap gap-3">
+                    <div class="flex items-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-2 text-xs">
+                        <span class="h-9 w-9 shrink-0 rounded border border-black/15 bg-[#006aff]" aria-hidden="true"></span>
+                        <span class="font-mono text-black/80">#006aff</span>
+                        <span class="text-black/50">브랜드 블루</span>
+                    </div>
+                    <div class="flex items-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-2 text-xs">
+                        <span class="h-9 w-9 shrink-0 rounded border border-black/15 bg-[#4d97ff]" aria-hidden="true"></span>
+                        <span class="font-mono text-black/80">#4d97ff</span>
+                        <span class="text-black/50">accent</span>
+                    </div>
+                    <div class="flex items-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-2 text-xs">
+                        <span class="h-9 w-9 shrink-0 rounded border border-black/15 bg-[#9fd4ff]" aria-hidden="true"></span>
+                        <span class="font-mono text-black/80">#9fd4ff</span>
+                        <span class="text-black/50">accent-bright</span>
+                    </div>
+                    <div class="flex items-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-2 text-xs">
+                        <span class="h-9 w-9 shrink-0 rounded border border-white/20 bg-[#212121]" aria-hidden="true"></span>
+                        <span class="font-mono text-black/80">#212121</span>
+                        <span class="text-black/50">surface</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    5. 타이포그래피
+                </h2>
+                <div class="overflow-x-auto rounded-lg border border-black/10">
+                    <table class="w-full min-w-[480px] border-collapse text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-black/10 bg-black/[0.03]">
+                                <th class="px-4 py-3 font-semibold">용도</th>
+                                <th class="px-4 py-3 font-semibold">폰트</th>
+                                <th class="px-4 py-3 font-semibold">비고</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-black/10">
+                            <tr>
+                                <td class="px-4 py-3">영문 타이틀·네비</td>
+                                <td class="px-4 py-3 font-medium">Rajdhani</td>
+                                <td class="px-4 py-3 text-black/75">Google Fonts 400–700, 마크업은 <code class="rounded bg-black/5 px-1">font-rajdhani</code></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">본문·한글</td>
+                                <td class="px-4 py-3 font-medium">Pretendard</td>
+                                <td class="px-4 py-3 text-black/75">common.css 로컬, 마크업은 <code class="rounded bg-black/5 px-1">font-pretendard</code></td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">아이콘 폰트</td>
+                                <td class="px-4 py-3 font-medium">XEIcon</td>
+                                <td class="px-4 py-3 text-black/75">xeicon.min.css</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-black/80">
+                    <strong class="text-black">style="font-family: …" 인라인은 쓰지 않습니다.</strong> 필요한 요소에
+                    <code class="rounded bg-black/5 px-1">font-rajdhani</code> /
+                    <code class="rounded bg-black/5 px-1">font-pretendard</code> 를 붙입니다.
+                </p>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    6. 레이아웃·브레이크포인트
+                </h2>
+                <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/85 sm:text-base">
+                    <li>좌측 레일: <strong>xl (1280px)</strong> 이상 — <code class="rounded bg-black/5 px-1">poseidon-members-rail</code></li>
+                    <li>서브 본문 패딩: <code class="rounded bg-black/5 px-1">xl:px-[120px]</code> 등 Figma 기준</li>
+                    <li>최대 폭: <code class="rounded bg-black/5 px-1">max-w-[1920px]</code>, 콘텐츠 <code class="rounded bg-black/5 px-1">max-w-5xl</code> / <code class="rounded bg-black/5 px-1">max-w-[1080px]</code></li>
+                </ul>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    7. HTML·컴포넌트 규칙
+                </h2>
+                <h3 class="mb-2 text-base font-semibold text-black">헤더 / 푸터 / 스크립트</h3>
+                <p class="mb-3 text-sm leading-relaxed text-black/80">
+                    <code class="rounded bg-black/5 px-1">js/script.js</code>가
+                    <code class="rounded bg-black/5 px-1">components/header.html</code> 한 종류를 <code class="rounded bg-black/5 px-1">&lt;header id="header"&gt;&lt;/header&gt;</code>에 로드합니다(루트는 <code class="rounded bg-black/5 px-1">components/</code>, <code class="rounded bg-black/5 px-1">pages/*</code>는 <code class="rounded bg-black/5 px-1">../components/</code>). URL로 GNB 현재 항목을 바꾸지는 않습니다.
+                    <strong class="text-black">랜딩(<code class="rounded bg-black/5 px-1">index.html</code>)</strong>도 동일합니다. 푸터는
+                    <code class="rounded bg-black/5 px-1">components/footer.html</code>을 로드합니다. 페이지 전용 JS는 쪼개지 않고
+                    <code class="rounded bg-black/5 px-1">js/script.js</code>의 <code class="rounded bg-black/5 px-1">init*</code>로 나눕니다(예:
+                    <code class="rounded bg-black/5 px-1">initMentorFilters</code>, <code class="rounded bg-black/5 px-1">initDataCenterTabs</code>).
+                </p>
+                <h3 class="mb-2 mt-6 text-base font-semibold text-black">&lt;body&gt; / 페이지 루트</h3>
+                <p class="mb-3 text-sm leading-relaxed text-black/80">
+                    <strong class="text-black">body에는 Tailwind 등 유틸 클래스를 붙이지 않습니다.</strong> 배경·텍스트·최소 높이 등은
+                    <code class="rounded bg-black/5 px-1">body</code> 직하위 <strong class="text-black">단일 래퍼 div</strong>에만 적습니다. 스크립트 태그는 래퍼 밖·body 안에 둡니다.
+                </p>
+                <h3 class="mb-2 mt-6 text-base font-semibold text-black">라우팅·경로</h3>
+                <ul class="mb-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/85">
+                    <li>세부 페이지 HTML은 <strong>pages/</strong>에 둡니다.</li>
+                    <li>내부 링크는 <code class="rounded bg-black/5 px-1">/pages/members.html</code> 등 <strong>/pages/</strong> 접두를 사용합니다. 랜딩만 <code class="rounded bg-black/5 px-1">/index.html</code>.</li>
+                </ul>
+                <h3 class="mb-2 mt-6 text-base font-semibold text-black">Members 상단 분야 탭 (<code class="rounded bg-black/5 px-1 text-[0.85em]">poseidon-members-tab</code>)</h3>
+                <ul class="mb-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/85">
+                    <li>Figma 노드 <strong>65:3418</strong>: 활성은 하단 <strong>2px #006aff</strong>, <code class="rounded bg-black/5 px-1">padding-bottom: 1.5rem</code>, 비활성 <code class="rounded bg-black/5 px-1">opacity: 0.4</code>. 정의는 <code class="rounded bg-black/5 px-1">src/input.css</code> <code class="rounded bg-black/5 px-1">@layer components</code>.</li>
+                    <li>탭에 <code class="rounded bg-black/5 px-1">border-transparent</code> 등 <strong>하단 보더를 덮는 유틸을 붙이지 않습니다</strong>.</li>
+                    <li><code class="rounded bg-black/5 px-1">initMentorFilters()</code>가 클릭 시 <code class="rounded bg-black/5 px-1">is-active</code>와 <code class="rounded bg-black/5 px-1">aria-selected</code>를 함께 갱신합니다.</li>
+                </ul>
+                <h3 class="mb-2 mt-6 text-base font-semibold text-black">멘토 카드 · 연구 분야 목록</h3>
+                <ul class="mb-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/85">
+                    <li>카드 마크업·아이콘 경로는 <code class="rounded bg-black/5 px-1">pages/members.html</code> 첫 카드를 기준으로 통일합니다.</li>
+                    <li>연구 키워드 <code class="rounded bg-black/5 px-1">ul</code>에는 <strong>min-height만</strong>
+                        <code class="rounded bg-black/5 px-1">min-h-[5.5rem] sm:min-h-[6.5rem]</code> — <strong>max-height는 두지 않습니다</strong>.</li>
+                    <li>각 <code class="rounded bg-black/5 px-1">li</code>에 <code class="rounded bg-black/5 px-1">font-rajdhani</code>, 목록에 <code class="rounded bg-black/5 px-1">text-black</code>·<code class="rounded bg-black/5 px-1">leading-snug</code> 등.</li>
+                </ul>
+                <h3 class="mb-2 mt-6 text-base font-semibold text-black">BEM 예시</h3>
+                <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/85">
+                    <li>레일: poseidon-members-rail, __body, __slot, …</li>
+                    <li>Members 사이드: poseidon-members-sidenav, poseidon-members-filter, poseidon-members-tab</li>
+                    <li>멘토 카드: mentor-card, __inner, __top, __photo, …</li>
+                    <li>Publications: poseidon-publications, pub-card, …</li>
+                </ul>
+                <h3 class="mb-2 mt-6 text-lg font-semibold">접근성</h3>
+                <ul class="list-disc space-y-2 pl-5 text-sm text-black/85">
+                    <li><strong>sr-only</strong>, <strong>aria-label</strong>, 탭/필터에 <strong>role</strong>·<strong>aria-current</strong>·<strong>aria-selected</strong></li>
+                </ul>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    8. 이미지·에셋
+                </h2>
+                <p class="text-sm leading-relaxed text-black/85">
+                    POSEIDON 정적 이미지 기본 경로 <strong>/images/</strong> (파일은 <code class="rounded bg-black/5 px-1">images/</code> 루트, URL은
+                    <code class="rounded bg-black/5 px-1">/images/파일명</code>). 하위 폴더 <code class="rounded bg-black/5 px-1">images/poseidon/</code> 등은 쓰지 않습니다. Figma 에셋은 로컬 저장·상대 경로 권장.
+                </p>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    9. 시각 가이드 · 컴포넌트 프리뷰
+                </h2>
+                <p class="mb-6 text-sm leading-relaxed text-black/85">
+                    아래는 <strong>pages/members.html</strong>과 동일한 클래스를 쓴 정적 예시입니다. 탭 전환은
+                    <code class="rounded bg-black/5 px-1">initMentorFilters()</code>, 멘토 그리드 필터는 동일 스크립트가 담당하며, 여기서는 모양만 확인할 수 있습니다.
+                </p>
+
+                <div class="mb-8 rounded-xl border border-black/10 bg-[#fafafa] p-6 shadow-sm">
+                    <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-black/50 font-rajdhani">Body 루트 (요약)</p>
+                    <pre
+                        class="overflow-x-auto rounded-lg border border-black/10 bg-white p-4 text-[12px] leading-relaxed text-black/80 sm:text-[13px]"
+                    ><code>&lt;body&gt;
+  &lt;div class="min-h-screen bg-white text-black antialiased"&gt;
+    … 콘텐츠 …
+  &lt;/div&gt;
+  &lt;script src="…"&gt;&lt;/script&gt;
+&lt;/body&gt;</code></pre>
+                    <p class="mt-2 text-xs text-black/55">유틸·테마는 위 단일 래퍼에만. <code class="rounded bg-black/5 px-1">body</code>에는 클래스를 붙이지 않습니다.</p>
+                </div>
+
+                <div class="mb-8 rounded-xl border border-black/10 bg-white p-6 shadow-sm">
+                    <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-black/50 font-rajdhani">Members 탭 (Figma 65:3418)</p>
+                    <p class="mb-4 text-sm text-black/75">
+                        <code class="rounded bg-black/5 px-1">.poseidon-members-tab</code> — 활성: 하단 2px <span class="font-mono text-[#006aff]">#006aff</span>
+                    </p>
+                    <div class="mt-2 flex max-w-xl gap-4 overflow-x-auto border-b border-black/10 pb-0 sm:gap-10" role="tablist" aria-label="스타일 가이드 데모">
+                        <button
+                            type="button"
+                            class="poseidon-members-tab is-active shrink-0 text-[20px] font-rajdhani sm:text-[24px] xl:text-[26px]"
+                            aria-selected="true"
+                        >
+                            All
+                        </button>
+                        <button
+                            type="button"
+                            class="poseidon-members-tab shrink-0 text-[20px] font-rajdhani sm:text-[24px] xl:text-[26px]"
+                            aria-selected="false"
+                        >
+                            SMR Systems
+                        </button>
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-black/10 bg-white p-6 shadow-sm">
+                    <p class="mb-3 text-xs font-semibold uppercase tracking-wide text-black/50 font-rajdhani">멘토 카드</p>
+                    <p class="mb-4 text-sm text-black/75">
+                        <code class="rounded bg-black/5 px-1">pages/members.html</code> 첫 번째 카드와 동일한 마크업·클래스입니다. 연구 분야
+                        <code class="rounded bg-black/5 px-1">ul</code>에는
+                        <code class="rounded bg-black/5 px-1">min-h-[5.5rem] sm:min-h-[6.5rem]</code>만 있고 상한은 없습니다.
+                    </p>
+                    <div class="max-w-[720px]">
+                        <article class="mentor-card" data-categories="all offshore">
+                            <div class="mentor-card__inner">
+                                <div class="mentor-card__top">
+                                    <div class="mentor-card__photo">
+                                        <img
+                                            src="/images/portrait-daegyoum.png"
+                                            alt=""
+                                            class="size-full object-cover object-top"
+                                        />
+                                    </div>
+                                    <div class="mentor-card__intro">
+                                        <div class="mentor-card__intro-head">
+                                            <div class="mentor-card__names">
+                                                <p class="text-[36px] leading-none font-normal sm:text-[40px] font-rajdhani">Kim Daegyoum</p>
+                                                <p class="text-[18px] text-black sm:text-[20px] font-pretendard">김대겸</p>
+                                            </div>
+                                            <img
+                                                class="mentor-card__logo-inline"
+                                                src="/images/logo-kaist.png"
+                                                alt="KAIST"
+                                                width="79"
+                                                height="24"
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mentor-card__below">
+                                    <div class="mentor-card__section">
+                                        <p class="text-[18px] font-semibold text-[#006aff] sm:text-[20px] font-rajdhani">Director of the Research Center</p>
+                                        <ul class="mt-5 min-h-[5.5rem] space-y-1 text-[16px] font-medium leading-snug text-black sm:min-h-[6.5rem] sm:text-[18px] ">
+                                            <li class="font-rajdhani">Fluid-structure interaction</li>
+                                            <li class="font-rajdhani">Biological flow</li>
+                                            <li class="font-rajdhani">Energy harvesting</li>
+                                            <li class="font-rajdhani">Unsteady aerodynamics and hydrodynamics</li>
+                                        </ul>
+                                    </div>
+                                    <div class="mentor-card__footer">
+                                        <div class="mentor-card__email-row">
+                                            <img src="/images/icon_mail.png" alt="" class="size-4 shrink-0" width="16" height="16" />
+                                            <div class="mentor-card__email-group">
+                                                <a class="text-[16px] font-medium sm:text-[18px] font-rajdhani" href="mailto:daegyoum@kaist.ac.kr">daegyoum@kaist.ac.kr</a>
+                                                <button type="button" aria-label="이메일 복사">
+                                                    <img src="/images/icon_copy.png" alt="" class="size-3" width="12" height="12" />
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <a href="#" class="inline-flex items-center gap-2.5 self-start rounded-[13px] bg-[#f5f5f5] px-2 py-1.5 text-[16px] font-medium sm:self-auto sm:text-[18px] font-rajdhani" >
+                                            <img src="/images/icon_website.png" alt="" class="size-4" width="16" height="16" />
+                                            Website
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    10. 스크롤바
+                </h2>
+                <p class="text-sm leading-relaxed text-black/85">전역 비표시 (<strong>common.css</strong>). 스크롤 동작은 유지.</p>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    11. 랜딩 vs 서브
+                </h2>
+                <div class="overflow-x-auto rounded-lg border border-black/10">
+                    <table class="w-full min-w-[440px] border-collapse text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-black/10 bg-black/[0.03]">
+                                <th class="px-4 py-3 font-semibold">유형</th>
+                                <th class="px-4 py-3 font-semibold">파일</th>
+                                <th class="px-4 py-3 font-semibold">스타일</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-black/10">
+                            <tr>
+                                <td class="px-4 py-3">다크 랜딩</td>
+                                <td class="px-4 py-3">index.html</td>
+                                <td class="px-4 py-3 text-black/75">output.css(input 랜딩 블록 포함) + 유틸</td>
+                            </tr>
+                            <tr>
+                                <td class="px-4 py-3">라이트 서브</td>
+                                <td class="px-4 py-3">pages/members, architecture, …</td>
+                                <td class="px-4 py-3 text-black/75">output.css + input.css @layer</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="mb-4 border-b border-black/10 pb-2 text-2xl font-semibold font-rajdhani">
+                    12. Figma 작업 순서 (권장)
+                </h2>
+                <ol class="list-decimal space-y-2 pl-5 text-sm leading-relaxed text-black/85 sm:text-base">
+                    <li>URL에서 fileKey, node-id 추출</li>
+                    <li>토큰·간격·타이포를 가이드에 맞게 배치</li>
+                    <li>input.css 또는 HTML 유틸만 사용, 페이지별 poseidon-*.css 신설 지양</li>
+                    <li>xl / sm 등 주요 뷰포트에서 확인</li>
+                </ol>
+            </section>
+
+            <section class="rounded-lg border border-black/10 bg-black/[0.02] p-5">
+                <h2 class="mb-3 text-lg font-semibold font-rajdhani">13. 변경 이력 메모</h2>
+                <ul class="list-disc space-y-2 pl-5 text-sm leading-relaxed text-black/80">
+                    <li><strong>CSS 한 파이프라인</strong>: <code class="rounded bg-black/5 px-1">css/poseidon-landing.css</code> 제거. 랜딩 보조는 <code class="rounded bg-black/5 px-1">src/input.css</code> 하단(<code class="rounded bg-black/5 px-1">@layer components</code> 밖) → <code class="rounded bg-black/5 px-1">output.css</code>만 로드.</li>
+                    <li><strong>헤더 단일화</strong>: <code class="rounded bg-black/5 px-1">components/header.html</code>만 로드. <code class="rounded bg-black/5 px-1">index.html</code> 포함 전 페이지 빈 <code class="rounded bg-black/5 px-1">#header</code>에 동일 로드.</li>
+                    <li><strong>스크립트</strong>: <code class="rounded bg-black/5 px-1">members-page.js</code> 제거 → <code class="rounded bg-black/5 px-1">js/script.js</code>의 <code class="rounded bg-black/5 px-1">initMentorFilters</code>, <code class="rounded bg-black/5 px-1">initDataCenterTabs</code> 등.</li>
+                    <li><strong>경로</strong>: 세부 페이지 <code class="rounded bg-black/5 px-1">pages/</code>, 링크 <code class="rounded bg-black/5 px-1">/pages/*.html</code>.</li>
+                    <li><strong>마크업</strong>: <code class="rounded bg-black/5 px-1">body</code> 유틸 금지, 직하위 단일 래퍼 <code class="rounded bg-black/5 px-1">div</code>에 테마.</li>
+                    <li><strong>폰트</strong>: 인라인 <code class="rounded bg-black/5 px-1">font-family</code> 금지, <code class="rounded bg-black/5 px-1">font-rajdhani</code> / <code class="rounded bg-black/5 px-1">font-pretendard</code>.</li>
+                    <li><strong>이미지</strong>: <code class="rounded bg-black/5 px-1">images/</code> 루트, URL <code class="rounded bg-black/5 px-1">/images/파일명</code>.</li>
+                    <li><strong>Members 탭</strong>: Figma 65:3418 — 활성 <code class="rounded bg-black/5 px-1">#006aff</code> 2px 하단선, <code class="rounded bg-black/5 px-1">aria-selected</code>와 <code class="rounded bg-black/5 px-1">is-active</code> 동기화.</li>
+                    <li><strong>멘토 카드</strong>: <code class="rounded bg-black/5 px-1">ul</code> 최소 높이만 통일, 최대 높이 제한 없음.</li>
+                </ul>
+                <p class="mt-4 text-xs text-black/55">PR 시 옛 <code class="rounded bg-black/5 px-1">&lt;link href="…poseidon-*.css"&gt;</code> 잔존 여부를 확인하세요.</p>
+            </section>
+        </article>
+        </div>
+    </body>
+</html>

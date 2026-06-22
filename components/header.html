@@ -1,0 +1,47 @@
+<div class="header-inner">
+    <a href="/index.html" class="logo">
+        <img src="/images/logo_white.png" alt="POSEIDON" class="header-logo--white" />
+        <img src="/images/logo_blue_sub.png" alt="POSEIDON" class="header-logo--blue" />
+    </a>
+
+    <button id="menuOpenBtn" type="button" class="sitemap-btn" aria-expanded="false" aria-controls="mobileMenu" aria-label="메뉴 열기">
+        <span class="menuOpenBtn__icon--menu" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 6H20M4 12H20M4 18H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </span>
+        <span class="menuOpenBtn__icon--close" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+        </span>
+    </button>
+
+    <nav id="desktopNav" class="gnb-wrap font-rajdhani" aria-label="주요 메뉴">
+        <div class="gnb-group group-gnb">
+            <div data-nav="members" class="gnb-item gnb-trigger">
+                Members
+                <img src="/images/gnb-chevron-down.svg" alt="" class="gnb-chevron" width="16" height="16" />
+            </div>
+            <div class="gnb-submenu">
+                <div class="gnb-submenu-panel">
+                    <a href="/pages/members.html" class="sub-gnb-item">Mentors</a>
+                    <a href="/pages/postdoc.html" class="sub-gnb-item">InnoCORE Postdoc</a>
+                    <a href="/pages/alumni.html" class="sub-gnb-item">Alumni</a>
+                </div>
+            </div>
+        </div>
+        <a data-nav="architecture" href="/pages/architecture.html" class="gnb-item">POSEIDON Architecture</a>
+        <div class="gnb-group group-gnb">
+            <a data-nav="board" href="/pages/news.html" class="gnb-item gnb-trigger">
+                Board
+                <img src="/images/gnb-chevron-down.svg" alt="" class="gnb-chevron" width="16" height="16" />
+            </a>
+            <div class="gnb-submenu gnb-submenu--wide">
+                <div class="gnb-submenu-panel gnb-submenu-panel--board">
+                    <a href="/pages/news.html" class="sub-gnb-item">News</a>
+                    <a href="/pages/seminars.html" class="sub-gnb-item">Seminar and Workshop</a>
+                </div>
+            </div>
+        </div>
+        <a data-nav="postdoc" href="/pages/opportunities.html" class="gnb-item">Postdoc Fellowship</a>
+        <a data-nav="partners" href="/pages/partners.html" class="gnb-item">Partners</a>
+    </nav>
+</div>
+<!-- 모바일 메뉴는 components/mobile-menu.html 에서 별도 로드 -->

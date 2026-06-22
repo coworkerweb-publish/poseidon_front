@@ -1,0 +1,17 @@
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="54"
+    height="40"
+    viewBox="0 0 54 40"
+    fill="none"
+    overflow="visible"
+    aria-hidden="true"
+>
+    <!-- Down-pointing rounded triangle (Figma Polygon 1), rotated 90° CCW so tip points left into the gutter -->
+    <g transform="translate(27 20) rotate(-90) translate(-20.24635 -14.06)">
+        <path
+            fill="#F8F9FD"
+            d="M17.8802 1.15576C19.0813 -0.38525 21.4114 -0.385253 22.6125 1.15575L39.8533 23.2757C41.3889 25.2458 39.985 28.12 37.4872 28.12H3.00556C0.507692 28.12 -0.896169 25.2458 0.639392 23.2757L17.8802 1.15576Z"
+        />
+    </g>
+</svg>

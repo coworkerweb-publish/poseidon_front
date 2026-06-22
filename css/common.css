@@ -1,0 +1,251 @@
+/*===========================================================================
+	웹폰트
+============================================================================*/
+
+/* 폰트 */
+@font-face {
+    font-family: "xeicon";
+    font-style: normal;
+    src: url("/fonts/xeicon.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 100;
+    font-style: normal;
+    src: url("/fonts/Pretendard-Thin.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 200;
+    font-style: normal;
+    src: url("/fonts/Pretendard-ExtraLight.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 300;
+    font-style: normal;
+    src: url("/fonts/Pretendard-Light.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 400;
+    font-style: normal;
+    src: url("/fonts/Pretendard-Regular.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 500;
+    font-style: normal;
+    src: url("/fonts/Pretendard-Medium.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 600;
+    font-style: normal;
+    src: url("/fonts/Pretendard-SemiBold.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 700;
+    font-style: normal;
+    src: url("/fonts/Pretendard-Bold.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 800;
+    font-style: normal;
+    src: url("/fonts/Pretendard-ExtraBold.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "Pretendard";
+    font-weight: 900;
+    font-style: normal;
+    src: url("/fonts/Pretendard-Black.woff2") format("woff2");
+    font-display: swap;
+}
+@font-face {
+    font-family: "GANGWONSTATE";
+    font-weight: 600;
+    font-style: normal;
+    src: url("/fonts/GANGWONSTATE-SemiBold.otf") format("opentype");
+    font-display: swap;
+}
+
+/*===========================================================================
+	CSS 초기화
+============================================================================*/
+@layer common {
+    * {
+        font-family: "Pretendard", sans-serif;
+        box-sizing: border-box;
+    }
+    html,
+    body,
+    div,
+    span,
+    object,
+    iframe,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    em,
+    img,
+    strong,
+    b,
+    i,
+    dl,
+    dt,
+    dd,
+    ol,
+    ul,
+    li,
+    form,
+    label,
+    legend,
+    caption,
+    article,
+    aside,
+    footer,
+    header,
+    menu,
+    nav,
+    section,
+    video,
+    a {
+        border: 0;
+        outline: 0;
+        line-height: 1;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        line-height: 1;
+        -ms-overflow-style: none;
+        height: 100%;
+    }
+    article,
+    aside,
+    details,
+    figcaption,
+    figure,
+    footer,
+    header,
+    hgroup,
+    menu,
+    nav,
+    section {
+        display: block;
+    }
+    ul,
+    ol,
+    li {
+        list-style: none;
+    }
+    strong {
+        display: inline-block;
+    }
+    a {
+        display: block;
+    }
+    pre {
+        font-family: "Pretendard", sans-serif;
+        white-space: pre-line;
+        line-height: 1.5;
+    }
+    form { display: contents; }
+    input,
+    select {
+        vertical-align: middle;
+        outline: 0;
+        border: 0;
+        background: none;
+        font-family: "Pretendard", sans-serif;
+    }
+    input::-webkit-outer-spin-button,
+    input::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+    input[type="file"],
+    input[type="checkbox"],
+    input[type="radio"] {
+        display: none;
+    }
+    select {
+        appearance: none;
+        background-image: url(../images/icon_arrow_down.png);
+        background-repeat: no-repeat;
+        background-position: right 16px center;
+        background-size: 24px;
+    }
+    select option[value="disabled"][disabled] {
+        display: none;
+    }
+    label {
+        cursor: pointer;
+    }
+    button {
+        cursor: pointer;
+    }
+    a {
+        text-decoration: none;
+        display: block;
+    }
+    textarea {
+        border: 0;
+        outline: 0;
+        resize: none;
+        font-family: "Pretendard", sans-serif;
+    }
+
+    i {
+        font-family: "xeicon";
+        font-style: normal;
+        color: inherit;
+    }
+}
+
+/* 스크롤바 비노출 — 스크롤·오버플로 동작은 유지 (Firefox / Chromium / legacy Edge) */
+*,
+*::before,
+*::after {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-corner {
+    display: none;
+    width: 0;
+    height: 0;
+    background: transparent;
+}
+
+/* 하위 호환: 명시적으로 붙인 곳도 동일 동작 */
+.no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+.gangwonstate {
+    font-family: "GANGWONSTATE", sans-serif;
+}
